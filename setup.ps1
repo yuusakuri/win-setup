@@ -25,6 +25,7 @@ param(
     [string]$Name = 'Setup'
 )
 
+Set-StrictMode -Version 2.0
 $ErrorActionPreference = 'Stop'
 
 # A PSWinUtil that is already loaded, such as a development build, is used as is.
@@ -36,11 +37,14 @@ if (-not (Get-Module -Name 'PSWinUtil')) {
     }
 }
 
-Import-Module -Name (Join-Path -Path $PSScriptRoot -ChildPath 'WinSetup.psm1') -Force
+foreach ($file in Get-Item -Path "$PSScriptRoot\functions\*.ps1", "$PSScriptRoot\presets\*.ps1") {
+    . $file.FullName
+}
 
+# The steps follow -WhatIf through $WhatIfPreference.
 switch ($Name) {
-    'Setup' { Invoke-Setup -WhatIf:$WhatIfPreference }
-    'Extra' { Invoke-SetupExtra -WhatIf:$WhatIfPreference }
-    'Choco' { Invoke-SetupChoco -WhatIf:$WhatIfPreference }
-    'Scoop' { Invoke-SetupScoop -WhatIf:$WhatIfPreference }
+    'Setup' { Invoke-Setup }
+    'Extra' { Invoke-SetupExtra }
+    'Choco' { Invoke-SetupChoco }
+    'Scoop' { Invoke-SetupScoop }
 }
