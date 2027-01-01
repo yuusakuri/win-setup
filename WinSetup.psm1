@@ -192,7 +192,6 @@ function Invoke-Setup {
         # File Explorer and taskbar
         { Set-WUExplorerHiddenFiles -Show $true }
         { Set-WUExplorerFileExtensions -Show $true }
-        { Set-WUTaskbarAlignment -Alignment Left }
         { Set-WUTaskbarSearchMode -Mode Icon }
         { Disable-WUWidgets }
 
@@ -240,10 +239,10 @@ function Invoke-Setup {
 function Invoke-SetupExtra {
     <#
     .SYNOPSIS
-    Installs development tools and applications with PSWinUtil.
+    Applies personal preferences and installs development tools and applications with PSWinUtil.
 
     .DESCRIPTION
-    Installs everything that PSWinUtil or Windows Package Manager can install. Requires an elevated Windows PowerShell window.
+    Aligns the taskbar to the left and installs everything that PSWinUtil or Windows Package Manager can install. Requires an elevated Windows PowerShell window.
 
     .EXAMPLE
     Invoke-SetupExtra
@@ -257,6 +256,9 @@ function Invoke-SetupExtra {
     if (-not $WhatIfPreference) { Assert-SetupAdministrator }
 
     $steps = @(
+        # Taskbar
+        { Set-WUTaskbarAlignment -Alignment Left }
+
         # Languages and SDKs
         { Install-WUPnpm }
         { Install-WUPipx }

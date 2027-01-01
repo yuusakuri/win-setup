@@ -6,7 +6,7 @@
 Sets up Windows 11.
 
 .PARAMETER Name
-Setup: Windows settings and basic tools. Extra: tools and applications. Choco and Scoop: packages that only those package managers provide.
+Setup: Windows settings and basic tools. Extra: left-aligned taskbar, tools, and applications. Choco and Scoop: packages that only those package managers provide.
 
 .EXAMPLE
 .\setup.ps1

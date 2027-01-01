@@ -5,7 +5,7 @@ Windows 11 を初期設定するための PowerShell 関数です。設定の変
 | 関数 | 内容 | 管理者権限 |
 | --- | --- | --- |
 | `Invoke-Setup` | Windows の設定、不要なアプリの削除、Windows の機能、基本ツール、Windows Update | 必要 |
-| `Invoke-SetupExtra` | 開発ツールとアプリ | 必要 |
+| `Invoke-SetupExtra` | タスクバーの左寄せ、開発ツール、アプリ | 必要 |
 | `Invoke-SetupChoco` | Chocolatey でしか入らないもの（GeForce ドライバー）。NVIDIA の GPU がなければ何もしません | 必要 |
 | `Invoke-SetupScoop` | Scoop でしか入らないもの（NirSoft の MonitorInfoView、MultiMonitorTool、NirCmd） | 不要 |
 
