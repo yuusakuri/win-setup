@@ -51,7 +51,7 @@ Scoop は、管理者ではない通常のウィンドウで実行します。
 
 次のものは、環境ごとの値が必要なので含めていません。
 
-- Microsoft Office: `Install-WUMicrosoftOffice -ConfigurationPath <構成ファイル>`
+- Microsoft 365 以外の Office や、構成を変えた Microsoft 365: `Install-WUMicrosoftOffice -ConfigurationPath <構成ファイル>`（標準構成の Microsoft 365 は `Invoke-SetupExtra` でインストールします）
 - cuDNN: `Install-WUCudnn -Version <バージョン> -CudaMajorVersion <CUDA のメジャーバージョン>`
 
 ## アプリを追加する

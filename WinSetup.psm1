@@ -19,7 +19,12 @@ $script:AppxPackagesToRemove = @(
     'Microsoft.People'
     'Microsoft.SkypeApp'
     'Microsoft.MicrosoftOfficeHub'
-    'Microsoft.Office.*'
+    # No wildcard for Microsoft.Office: Microsoft 365 installs Microsoft.Office.ActionsServer.
+    'Microsoft.Office.Desktop' # Preinstalled Office from Microsoft Store
+    'Microsoft.Office.Desktop.*'
+    'Microsoft.Office.OneNote'
+    'Microsoft.Office.Sway'
+    'Microsoft.Office.Todo.List'
     'Microsoft.5220175982889' # Bing TV
     'Microsoft.MSPaint' # Paint 3D. Paint is Microsoft.Paint.
     'Microsoft.WindowsSoundRecorder'
@@ -353,6 +358,9 @@ function Invoke-SetupExtra {
         { Install-WUWingetPackage -Id 'ShareX.ShareX' }
         { Install-WUWaifu2xExtensionGui }
         { Install-WUAdobeAcrobatReader }
+
+        # Office
+        { Install-WUWingetPackage -Id 'Microsoft.Office' } # Microsoft 365 in the Windows display language
 
         # Desktop utilities
         { Install-WUUeli }
