@@ -359,6 +359,7 @@ function Invoke-SetupExtra {
         { Install-WUWingetPackage -Id 'Bopsoft.Listary' }
         { Install-WUCopyQ }
         { Install-WUPhraseExpress }
+        { Install-WUWingetPackage -Id 'ente-io.auth-desktop' } # Ente Auth
         { Install-WUAutoHotkey }
         { Install-WUEverything }
         { Install-WUEverythingCli }
