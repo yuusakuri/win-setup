@@ -1,84 +1,71 @@
-# win-setup
+# WinSetup
 
-This is PowerShell scripts and configuration files for automating the settings and installation of each app after installing Windows 10.
+Windows 11 を初期設定するための PowerShell 関数です。設定の変更とアプリのインストールには [PSWinUtil](https://github.com/yuusakuri/PSWinUtil) を使います。
 
-You can run these setup scripts many times.
+| 関数 | 内容 | 管理者権限 |
+| --- | --- | --- |
+| `Invoke-Setup` | Windows の設定、不要なアプリの削除、Windows の機能、基本ツール、Windows Update | 必要 |
+| `Invoke-SetupExtra` | 開発ツールとアプリ | 必要 |
+| `Invoke-SetupChoco` | Chocolatey でしか入らないもの（GeForce ドライバー）。NVIDIA の GPU がなければ何もしません | 必要 |
+| `Invoke-SetupScoop` | Scoop でしか入らないもの（NirSoft の MonitorInfoView、MultiMonitorTool、NirCmd） | 不要 |
 
-## System requirements
+## 動作環境
 
-- Windows 10
-- PowerShell 5.1 (or later)
+- Windows 11
+- Windows PowerShell 5.1
+- PSWinUtil 2.0.0 以降
 
-## Usage
+PSWinUtil は [README](https://github.com/yuusakuri/PSWinUtil/blob/master/README.ja.md) の手順でインストールします。2.0.0 のリリース前は、PSWinUtil のリポジトリで `.\dev.ps1 build` と `.\dev.ps1 import` を実行し、同じウィンドウで次の手順に進んでください。
 
-Start PowerShell and execute the following scripts in order.
+## 使い方
 
-### Step 1: Install win-setup
+実行する内容を確認します。何も変更しません。
 
 ```powershell
-Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process, CurrentUser -Force
-
-$scoopBuckets = @{
-    'extras'    = ''
-    'yuusakuri' = 'https://github.com/yuusakuri/scoop-bucket.git'
-}
-$scoopDepends = @(
-    @{
-        CmdName = 'win-setup'
-        AppName = 'yuusakuri/win-setup'
-    }
-) |
-Where-Object { !(Get-Command -Name $_.CmdName -ErrorAction Ignore) }
-
-$installWuAppArgs = @{
-    Optimize = @()
-    Force    = $true
-    Unsafe   = $true
-}
-if ($scoopDepends) {
-    $installWuAppArgs += @{
-        ScoopBucket = $scoopBuckets
-        ScoopApp    = $scoopDepends.AppName
-    }
-    $installWuAppArgs.Optimize += 'Scoop'
-}
-
-if ($scoopDepends) {
-    Invoke-Expression (New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/yuusakuri/PSWinUtil/master/functions/Install-App.ps1')
-    PSWinUtil\Install-App @installWuAppArgs
-}
+.\setup.ps1 -WhatIf
 ```
 
-### Step 2: Example
+Windows PowerShell を管理者として開き、次の順に実行します。`Setup` の後は Windows を再起動してください。
 
-#### Get help
-
-```
-win-setup help
+```powershell
+.\setup.ps1
 ```
 
-#### Setup Windows
-
-##### Pattern 1
-
-Full setup. It also installs GUI apps. You need administrator privileges. In addition, a manual reboot is required after the execution is complete. Task Scheduler automatically runs the rest of the setup process after a reboot.
-
-```
-win-setup setup
+```powershell
+.\setup.ps1 Extra
 ```
 
-##### Pattern 2
-
-Only execute processes that do not require administrator privileges. No administrator privileges are required. In addition, there is no need to reboot after the execution is complete.
-
-```
-win-setup setup -NoAdmin
+```powershell
+.\setup.ps1 Choco
 ```
 
-##### Pattern 3
+Scoop は、管理者ではない通常のウィンドウで実行します。
 
-Minimal setup.
-
+```powershell
+.\setup.ps1 Scoop
 ```
-win-setup setup -Minimal
+
+途中で失敗した項目があっても残りを実行し、最後に失敗した項目をまとめて表示します。何度でも実行し直せます。
+
+## 手動で行うもの
+
+次のものは、環境ごとの値が必要なので含めていません。
+
+- Microsoft Office: `Install-WUMicrosoftOffice -ConfigurationPath <構成ファイル>`
+- cuDNN: `Install-WUCudnn -Version <バージョン> -CudaMajorVersion <CUDA のメジャーバージョン>`
+
+## アプリを追加する
+
+[WinSetup.psm1](WinSetup.psm1) の関数に 1 行追加します。次の順に探し、最初に見つかった方法を使います。Chocolatey と Scoop は最小限にします。
+
+1. PSWinUtil の `Install-WU*`（`Invoke-SetupExtra`）
+2. WinGet のパッケージを指定した `Install-WUWingetPackage -Id`（`Invoke-SetupExtra`）
+3. Chocolatey（`Invoke-SetupChoco`）又は Scoop（`Invoke-SetupScoop`）
+
+## テスト
+
+PSWinUtil を読み込んだ Windows PowerShell で、Pester 5 以降を使って実行します。
+
+```powershell
+Invoke-Pester -Path .\tests
 ```
