@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # PSWinUtil 2.0.0 is not released yet, so build it from source.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: yuusakuri/PSWinUtil
+          path: PSWinUtil
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Build PSWinUtil
+        working-directory: PSWinUtil
+        run: |
+          .\dev.ps1 setup
+          .\dev.ps1 build
+
+      - name: Analyze
+        run: |
+          foreach ($path in 'setup.ps1', 'functions', 'presets', 'tests') {
+            Invoke-ScriptAnalyzer -Path $path -Severity Error -EnableExit
+          }
+
+      - name: Test
+        run: |
+          Import-Module .\PSWinUtil\output\PSWinUtil\PSWinUtil.psd1
+          Invoke-Pester -Configuration @{ Run = @{ Path = '.\tests'; Throw = $true }; Output = @{ Verbosity = 'Detailed' } }
