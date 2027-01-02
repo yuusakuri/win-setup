@@ -61,7 +61,7 @@
 | Windowsセキュリティの全ての通知 | `Disable-WUWindowsSecurityAllNotifications` | 脅威の検出を含む全ての通知を表示しない。 | `Enable-WUWindowsSecurityAllNotifications` |
 | Windowsセキュリティの重要でない通知 | `Disable-WUWindowsSecurityNonCriticalNotifications` | 重要でない通知を表示しない。 | `Enable-WUWindowsSecurityNonCriticalNotifications` |
 | Windows Updateの通知 | `Set-WUWindowsUpdateNotificationLevel -Level None` | 再起動の警告を含む全ての通知を表示しない。 | `Set-WUWindowsUpdateNotificationLevel -Level Default` |
-| 更新後の自動再起動 | `Set-WURegistryProperty -Path 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' -Name 'NoAutoRebootWithLoggedOnUsers' -Value 1 -Type DWord` | サインイン中の自動再起動を抑止するレジストリ値を設定する。この値は、同じキーの`AUOptions`が`4`の場合に適用される。 | `Remove-WURegistryProperty -Path 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' -Name 'NoAutoRebootWithLoggedOnUsers'` |
+| 更新後の自動再起動 | `Disable-WUWindowsUpdateAutoRestart` | 更新を自動でインストールし、サインイン中は自動で再起動しない。全ての利用者がサインアウトしている場合は、再起動することがある。 | `Enable-WUWindowsUpdateAutoRestart` |
 | システムのサウンド | `Disable-SetupSystemSound` | サウンド設定を“サウンドなし”にする。 | − |
 
 サウンド設定を戻す方法は、[設定を元に戻す](../how-to/restore-settings.md)に記載している。

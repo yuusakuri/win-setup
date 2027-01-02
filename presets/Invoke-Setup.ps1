@@ -23,7 +23,7 @@ function Invoke-Setup {
         { Disable-WUWindowsSecurityAllNotifications }
         { Disable-WUWindowsSecurityNonCriticalNotifications }
         { Set-WUWindowsUpdateNotificationLevel -Level None }
-        { Set-WURegistryProperty -Path 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' -Name 'NoAutoRebootWithLoggedOnUsers' -Value 1 -Type DWord } # Automatic restart
+        { Disable-WUWindowsUpdateAutoRestart }
         { Disable-SetupSystemSound }
 
         # System
