@@ -20,7 +20,7 @@ Windows 11の設定の変更、不要なアプリの削除及びアプリのイ�
 2. このリポジトリをクローンします。
 
 ```powershell
-git clone https://github.com/yuusakuri/WinSetup.git
+git clone https://github.com/yuusakuri/win-setup.git
 ```
 
 PSWinUtil 2.0.0のリリース前は、PSWinUtilのリポジトリで`.\dev.ps1 build`と`.\dev.ps1 import`を実行し、同じウィンドウでWinSetupを実行します。
