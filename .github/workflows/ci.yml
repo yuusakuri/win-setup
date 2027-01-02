@@ -40,7 +40,7 @@ jobs:
       - name: Analyze
         run: |
           foreach ($path in 'setup.ps1', 'functions', 'presets', 'tests') {
-            Invoke-ScriptAnalyzer -Path $path -Severity Error -EnableExit
+            Invoke-ScriptAnalyzer -Path $path -Recurse -Severity Error -EnableExit
           }
 
       - name: Test
